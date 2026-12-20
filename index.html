@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#211332">
+  <title>Happy Birthday, Koko 💜</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background: #211332;
+      color: #fff0fa;
+      text-align: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .scene {
+      min-height: 100vh;
+      padding: 65px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    #opening {
+      background: radial-gradient(circle, #70418d, #211332 75%);
+    }
+
+    .eyebrow {
+      letter-spacing: 4px;
+      color: #e9b8ff;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 9vw, 70px);
+      color: #f4c8ff;
+      margin-bottom: 20px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 500px;
+      color: #f5dff8;
+      margin-bottom: 35px;
+    }
+
+    button {
+      border: 1px solid #f2b9ef;
+      background: linear-gradient(135deg, #b66bd4, #e77ab5);
+      color: white;
+      padding: 16px 30px;
+      border-radius: 40px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 25px #d88be755;
+      transition: transform .3s;
+    }
+
+    button:hover {
+      transform: scale(1.06);
+    }
+
+    .heart {
+      position: absolute;
+      color: #f5a9dc;
+      opacity: .65;
+      animation: float 7s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh) rotate(0);
+      }
+      to {
+        transform: translateY(-15vh) rotate(360deg);
+      }
+    }
+
+    #surprise {
+      display: none;
+      background: linear-gradient(180deg, #35204d, #211332);
+    }
+
+    .cake-frame {
+      width: 100%;
+      max-width: 850px;
+      margin: 30px auto;
+      border: 1px solid #9e6cc2;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #17101f;
+      box-shadow: 0 0 35px #bb82dd33;
+    }
+
+    .cake-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .phrase {
+      max-width: 750px;
+      margin: 65px auto;
+      padding: 35px 20px;
+      border-top: 1px solid #a879bd;
+      border-bottom: 1px solid #a879bd;
+    }
+
+    .phrase p {
+      font-size: clamp(23px, 5vw, 38px);
+      line-height: 1.7;
+      color: #e8c5ff;
+    }
+
+    .phrase strong {
+      color: #ffaddd;
+    }
+
+    .letter {
+      max-width: 680px;
+      margin: 20px auto;
+      padding: 35px 28px;
+      background: #39244d;
+      border: 1px solid #8f65a8;
+      border-radius: 18px;
+      text-align: left;
+      line-height: 2;
+      font-size: 17px;
+      color: #f7eafa;
+    }
+
+    .letter h2 {
+      text-align: center;
+      color: #f2baff;
+      margin-bottom: 25px;
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 25px;
+      color: #ffb4df;
+    }
+
+    footer {
+      padding: 35px 15px;
+      color: #c8a8d7;
+      font-size: 13px;
+    }
+
+    @media(max-width: 600px) {
+      .scene {
+        padding: 45px 17px;
+      }
+
+      .letter {
+        padding: 25px 20px;
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section class="scene" id="opening">
+    <div class="eyebrow">A LITTLE SOMETHING FOR YOU</div>
+
+    <h1>Happy Birthday, Koko 💜</h1>
+
+    <p class="subtitle">
+      Even though we're miles apart,
+      I wanted to make sure your special day
+      came with a little surprise from me.
+    </p>
+
+    <button onclick="openSurprise()">
+      Open your surprise 💜
+    </button>
+  </section>
+
+  <section class="scene" id="surprise">
+
+    <div class="eyebrow">MADE WITH LOVE, JUST FOR YOU</div>
+
+    <h1>Happy Birthday, Koko!</h1>
+
+    <div class="cake-frame">
+      <img src="assets/birthday-cake.gif"
+           alt="Your personalized birthday cake">
+    </div>
+
+    <div class="phrase">
+      <p>
+        WHAT YOU ARE NOT CHANGING...
+        <br>
+        <strong>YOU ARE CHOOSING.</strong>
+      </p>
+    </div>
+
+    <div class="letter">
+      <h2>A letter for you 💌</h2>
+
+      <p>
+        There is something you always say:
+        <em>"What you are not changing, you are choosing."</em>
+      </p>
+
+      <p>
+        For a long time, I thought of those words as a
+        reminder to walk away from the things that hurt.
+        But looking back at everything we've been through,
+        I have come to understand them differently.
+      </p>
+
+      <p>
+        There were moments when things became difficult,
+        when we were exhausted and walking away would have
+        seemed so much easier. But somehow, even in those
+        moments, we kept choosing each other.
+      </p>
+
+      <p>
+        We didn't stay because everything was perfect.
+        We stayed because what we have meant more than
+        the difficulties we faced.
+      </p>
+
+      <p>
+        And perhaps that's what love really is: not just
+        finding happiness in the easy days, but continuing
+        to choose each other when things aren't so easy.
+      </p>
+
+      <p>
+        I'm grateful for every moment, every lesson,
+        and every time we chose to stay.
+      </p>
+
+      <p>
+        Happy Birthday, Koko.
+      </p>
+
+      <p>
+        I'm so glad I kept choosing you. And I hope you
+        never have to wonder whether I'll keep choosing
+        you, because I will, every day. 💜
+      </p>
+
+      <div class="signature">
+        With love, always. 💜
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    A little piece of my heart, made just for you. 💜
+  </footer>
+
+  <script>
+    function openSurprise() {
+      document.getElementById("opening").style.display = "none";
+      document.getElementById("surprise").style.display = "flex";
+      window.scrollTo(0, 0);
+    }
+
+    for (let i = 0; i < 18; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "♥";
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.animationDelay = Math.random() * 7 + "s";
+      heart.style.animationDuration = (5 + Math.random() * 6) + "s";
+      heart.style.fontSize = (12 + Math.random() * 20) + "px";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
