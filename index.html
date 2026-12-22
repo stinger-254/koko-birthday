@@ -172,6 +172,132 @@
         font-size: 16px;
       }
     }
+        .secret-message {
+      margin-top: 35px;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .secret-button {
+      background: linear-gradient(135deg, #d99be8, #f2a8cf);
+      color: #351d45;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-family: Georgia, serif;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .secret-button:hover {
+      transform: scale(1.04);
+    }
+
+    .secret-note {
+      display: none;
+      margin-top: 22px;
+      padding: 25px;
+      background: rgba(255, 230, 250, 0.1);
+      border: 1px solid rgba(233, 184, 255, 0.4);
+      border-radius: 18px;
+      line-height: 1.9;
+      animation: revealNote 0.8s ease;
+    }
+
+    .secret-note.show {
+      display: block;
+    }
+
+    @keyframes revealNote {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+        .memories {
+      width: 100%;
+      max-width: 850px;
+      margin-top: 55px;
+    }
+
+    .memories h2 {
+      color: #f2c5ee;
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .memories-intro {
+      color: #e8cce9;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+     .memory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+    .memory-card {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid rgba(233, 184, 255, 0.35);
+      border-radius: 18px;
+      background: rgba(255, 230, 250, 0.08);
+      color: #fff0fa;
+      font-family: Georgia, serif;
+      cursor: pointer;
+      text-align: center;
+    }
+
+   .memory-photo {
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+    .memory-photo-placeholder span {
+      font-size: 38px;
+    }
+    .memory-caption {
+      display: block;
+      margin-top: 15px;
+      color: #f5c9ef;
+      font-size: 17px;
+    }
+
+    .memory-extra {
+      display: none;
+      margin-top: 12px;
+      line-height: 1.7;
+      color: #ead8f0;
+    }
+
+    .memory-card.open .memory-extra {
+      display: block;
+      animation: revealNote 0.6s ease;
+    }
+
+    .memory-card:hover {
+      border-color: #e9b8ff;
+    }
+    @media (max-width: 520px) {
+  .memory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .memory-photo {
+    height: 320px;
+  }
+}
   </style>
 </head>
 
@@ -265,7 +391,123 @@
         With love, always. 💜
       </div>
     </div>
+    <div class="secret-message">
 
+      <button class="secret-button" onclick="revealSecret()">
+        Wait... there's one more thing for you 💌
+      </button>
+
+      <div class="secret-note" id="secretNote">
+        <h2>A little secret for you 💜</h2>
+
+        <p>
+          Even with all the distance between us,
+          you remain one of my favourite parts of life.
+          I wish I could be there beside you today,
+          but until that day comes, I hope this little
+          surprise reminds you just how special you are to me.
+        </p>
+
+        <p>
+          If I had to choose all over again,
+          I'd still choose you. ❤️
+        </p>
+
+        <p>Always yours. 💜</p>
+      </div>
+
+    </div>
+        <div class="memories">
+
+      <h2>Our Little Memories 📸</h2>
+
+      <p class="memories-intro">
+        Some moments deserve to be kept forever.
+        Here are a few little pieces of happiness
+        that remind me of you. 💜
+      </p>
+
+      <div class="memory-grid">
+
+        <button class="memory-card" onclick="toggleMemory(this)">
+
+          <img
+  class="memory-photo"
+  src="assets/memories/memory1.jpg"
+  alt="Our first memory"
+>
+          <span class="memory-caption">
+            A moment worth keeping 💜
+          </span>
+
+          <span class="memory-extra">
+            Some moments stay with us long after
+            they've passed. This is one I'd love
+            to keep forever.
+          </span>
+
+        </button>
+
+        <button class="memory-card" onclick="toggleMemory(this)">
+
+          <img
+  class="memory-photo"
+  src="assets/memories/memory2.jpg"
+  alt="Another special memory"
+>
+
+          <span class="memory-caption">
+            Something that makes me smile
+          </span>
+
+          <span class="memory-extra">
+            Even the little things about you
+            have a way of making ordinary
+            days feel special.
+          </span>
+
+        </button>
+
+        <button class="memory-card" onclick="toggleMemory(this)">
+
+          <img
+  class="memory-photo"
+  src="assets/memories/memory3.jpg"
+  alt="Another special memory"
+>
+          <span class="memory-caption">
+            A little piece of you
+          </span>
+
+          <span class="memory-extra">
+            No matter how far apart we are,
+            there are always little things
+            that remind me of you.
+          </span>
+
+        </button>
+<button class="memory-card" onclick="toggleMemory(this)">
+
+  <img
+  class="memory-photo"
+  src="assets/memories/memory4.jpg"
+  alt="Another special memory"
+>
+  
+
+  <span class="memory-caption">
+    One more reason to smile 💜
+  </span>
+
+  <span class="memory-extra">
+    If I could collect all the little things
+    that make me smile, you'd be in every
+    single one of them.
+  </span>
+
+</button>
+      </div>
+      </div>  
   </section>
 
   <footer>
@@ -273,12 +515,55 @@
   </footer>
 
   <script>
+    function revealSecret() {
+  const note = document.getElementById("secretNote");
+  note.classList.toggle("show");
+}
     function openSurprise() {
-      document.getElementById("opening").style.display = "none";
-      document.getElementById("surprise").style.display = "flex";
-      window.scrollTo(0, 0);
-    }
+  document.getElementById("opening").style.display = "none";
+  document.getElementById("surprise").style.display = "flex";
+  window.scrollTo(0, 0);
 
+  celebrate();
+  function toggleMemory(card) {
+  card.classList.toggle("open");
+}
+}
+function celebrate() {
+  const symbols = ["💜", "💕", "✨", "💗", "⭐"];
+
+  for (let i = 0; i < 24; i++) {
+    const item = document.createElement("div");
+
+    item.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.position = "fixed";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.top = "-30px";
+    item.style.fontSize = (16 + Math.random() * 18) + "px";
+    item.style.pointerEvents = "none";
+    item.style.zIndex = "9999";
+
+    document.body.appendChild(item);
+
+    const duration = 2500 + Math.random() * 2000;
+
+    const animation = item.animate(
+      [
+        { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+        { transform: `translateY(${window.innerHeight + 60}px) rotate(180deg)`, opacity: 0 }
+      ],
+      {
+        duration: duration,
+        easing: "ease-in",
+        fill: "forwards"
+      }
+    );
+
+    animation.onfinish = () => item.remove();
+  }
+}
     for (let i = 0; i < 18; i++) {
       const heart = document.createElement("div");
       heart.className = "heart";
